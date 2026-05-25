@@ -1,0 +1,58 @@
+#Student management data
+
+student_list=[]
+
+#Home page
+def log_in():
+    home=input("Log in or New user : ")
+    if home.lower().strip().replace(" ","")=="login":
+        sign_in=input("Enter register number : ")
+        Register_no=sign_in
+        print(view_student(Register_no))
+        print("1.Exit/2.Edit/3.Remove Student")
+        choice=int(input("Enter the choice of number : "))
+        next={1:log_in,2:add_student,3:delete_student}
+        if choice in next:
+            print(next[choice]())
+    else:
+        add_student()
+
+#Getting student details
+def add_student():
+    Name=input("Enter your name : ").upper()
+    Register_no=input("Enter your roll number : ")
+    Department=input("Enter your department : ").upper()
+    Mobile_no=int(input("Enter your mobile number  : "))
+    Address=input("Enter your address : ").title()
+
+    #Dictionary mapping
+    student={"Name":Name,"Register_no":Register_no,"Department":Department,"Mobile_no":Mobile_no,"Address":Address}
+    student_list.append(student)
+    print(view_student(Register_no))
+    return student
+
+#To view the student details
+def view_student(Register_no):
+    for student in student_list:
+        if Register_no == student["Register_no"]:
+            return(student)
+    else:
+        print("Student not found")
+        log_in()
+     
+#Delete student
+def delete_student():
+    Register_no=input("Enter your Register Number : ")
+    for student in student_list:
+        if Register_no==student["Register_no"]:
+            student_list.remove(student)
+            #print("Student remove successfully")
+            return "Student remove successfully"
+    return "Student not found"
+    
+
+while True:
+    log_in()
+    cont=input("Do you want to exit or continue?/n Enter yes or no : ")
+    if cont.lower().strip()!="yes":
+       break
